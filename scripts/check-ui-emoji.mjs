@@ -1,5 +1,5 @@
-import { execFileSync } from "node:child_process";
-import { readFileSync } from "node:fs";
+import { join } from "node:path";
+import { readFileSync, readdirSync } from "node:fs";
 import process from "node:process";
 import assert from "node:assert/strict";
 
@@ -19,8 +19,23 @@ for (const example of ["\\uD83D\\uDE00", "\\u{1F1EA}", "&#x2197;", "&#10003;", "
 }
 assert.ok(!hasIcon("سكنلي ٣٦٠° 2026 © **Home**"));
 
-const files = execFileSync("git", ["ls-files", "-co", "--exclude-standard", "-z"], { encoding: "utf8" })
-  .split("\0")
+// Deployment archives can omit Git metadata. Walk source directories without following symlinks.
+const ignored = new Set(["node_modules", "build", "coverage", "dist", "out", "logs", "android", "ios", "evals"]);
+function sources(directory) {
+  const paths = [];
+  for (const entry of readdirSync(directory, { withFileTypes: true })) {
+    if (entry.name.startsWith(".")) continue;
+    const file = join(directory, entry.name).replaceAll("\\", "/");
+    if (entry.isDirectory()) {
+      if (!ignored.has(entry.name)) paths.push(...sources(file));
+    } else if (entry.isFile()) {
+      paths.push(file);
+    }
+  }
+  return paths;
+}
+
+const files = sources(".")
   .filter((file) => /\.(?:[cm]?[jt]sx?|html?|[sc]ss|css|json|svg|vue|svelte|arb|po|properties|ya?ml|xml|ejs|hbs|mdx|txt)$/i.test(file))
   .filter((file) => !/(^|\/)(package-lock\.json|check-ui-emoji\.mjs)$/.test(file));
 
