@@ -1,6 +1,7 @@
 import { type AxiosError, create, isAxiosError } from 'axios';
 
 import { env } from '@/config/env';
+import { uiText } from '@/utils/uiText';
 
 /**
  * The one HTTP client for the Saknly API. The server expects exactly
@@ -53,8 +54,8 @@ api.interceptors.response.use(
 export const getErrorMessage = (error: unknown, fallback: string): string => {
   if (isAxiosError(error)) {
     const message = (error as AxiosError<{ message?: string }>).response?.data?.message;
-    if (typeof message === 'string' && message.trim()) {
-      return message.replace(/^Validation failed:\s*/, '');
+    if (typeof message === 'string') {
+      return uiText(message).replace(/^Validation failed:\s*/, '') || fallback;
     }
   }
   return fallback;

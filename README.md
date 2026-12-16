@@ -111,3 +111,9 @@ npx eas-cli@latest update --channel production --environment production --messag
 ```
 
 A release build downloads a new update in the background and runs it on the next start: to see one, close the app fully and open it again, up to two times.
+
+## Application UI icon policy
+
+Never use emoji or Unicode icon substitutes in application UI, translations, accessibility labels, navigation, tour hotspots, generated responses or notifications. Remove purely decorative symbols. Use the existing Ionicons components for native icons and approved SVG components for custom artwork. Match adjacent icon size, weight, spacing and colour. Mirror directional navigation for RTL and verify both Arabic and English.
+
+Clean generated display labels at the presentation boundary. Preserve user-authored messages, names, property copy and stored values. Run `npm run check:ui` before submitting changes.

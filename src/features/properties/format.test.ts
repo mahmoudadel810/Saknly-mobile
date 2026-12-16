@@ -15,6 +15,7 @@ describe('in Arabic', () => {
 
   it('labels the status whether the server sent English or Arabic', () => {
     expect(statusLabel('available')).toBe('متاح');
+    expect(statusLabel(String.fromCodePoint(0x2713) + ' available')).toBe('متاح');
     expect(statusLabel('متاح')).toBe('متاح');
     expect(statusLabel('قيد المراجعة')).toBe('قيد المراجعة');
   });

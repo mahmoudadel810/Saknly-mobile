@@ -84,6 +84,14 @@ describe('error helpers', () => {
     expect(isNetworkError(error)).toBe(false);
   });
 
+  it('uses the localized fallback for an icon-only error', async () => {
+    mock
+      .onGet('/properties')
+      .reply(400, { message: 'Validation failed: ' + String.fromCodePoint(0x274c) });
+    const error = await api.get('/properties').catch((e) => e);
+    expect(getErrorMessage(error, 'fallback')).toBe('fallback');
+  });
+
   it('falls back when there is no server message', () => {
     expect(getErrorMessage(new Error('boom'), 'fallback')).toBe('fallback');
   });

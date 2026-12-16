@@ -8,6 +8,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import Toast from 'react-native-toast-message';
 
 import type { Property } from '@/api/browseTypes';
+import { uiText } from '@/utils/uiText';
 import { initial } from '@/utils/initial';
 import { useAuth } from '@/auth/AuthProvider';
 import { useSignInPrompt } from '@/auth/returnTo';
@@ -59,6 +60,8 @@ export default function PropertyScreen() {
   const isPublic = p.isApproved !== false && p.isActive !== false;
   const terms = listingTerms(p);
   const student = studentTerms(p);
+  const status = statusLabel(p.status);
+  const amenities = [...new Set(p.amenities?.map(uiText).filter(Boolean))];
 
   return (
     <View className="flex-1 bg-bg">
@@ -82,7 +85,7 @@ export default function PropertyScreen() {
         >
           <View className="flex-row flex-wrap gap-2">
             <Badge text={categoryLabel(p)} tone="primary" />
-            <Badge text={statusLabel(p.status)} />
+            {status ? <Badge text={status} /> : null}
             {p.isNegotiable ? <Badge text={t('property.negotiable')} tone="accent" /> : null}
           </View>
           <Text className="text-left text-[26px] leading-9 text-primary font-bold">
@@ -119,10 +122,10 @@ export default function PropertyScreen() {
           ) : null}
         </Block>
 
-        {p.amenities?.length ? (
+        {amenities.length ? (
           <Block title={t('property.amenities')} icon="sparkles-outline">
             <View className="flex-row flex-wrap gap-2">
-              {p.amenities.map((amenity) => (
+              {amenities.map((amenity) => (
                 <View
                   key={amenity}
                   className="flex-row items-center gap-1.5 rounded-xl bg-field px-3 py-2"

@@ -1,5 +1,6 @@
 import type { Property } from '@/api/browseTypes';
 import i18n from '@/i18n';
+import { uiText } from '@/utils/uiText';
 
 /** "12,500 ج.م" / "EGP 12,500"; rent listings add "/month". */
 export const formatPrice = (property: Pick<Property, 'price' | 'category'>): string => {
@@ -22,8 +23,9 @@ const STATUS_KEYS: Record<string, string> = {
 };
 
 export const statusLabel = (status: string): string => {
-  const key = STATUS_KEYS[status];
-  return key ? i18n.t(`property.status.${key}`) : status;
+  const label = uiText(status);
+  const key = STATUS_KEYS[label];
+  return key ? i18n.t(`property.status.${key}`) : label;
 };
 
 export const categoryLabel = (property: Pick<Property, 'category' | 'isStudentFriendly'>) =>

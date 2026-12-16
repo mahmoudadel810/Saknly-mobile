@@ -1,3 +1,5 @@
+import { uiText } from '@/utils/uiText';
+
 import { api } from './client';
 
 /** The server rejects a question over 500 characters (modules/chatBot/chat.routes.js). */
@@ -21,7 +23,7 @@ export const chatApi = {
       { question },
       { timeout: CHAT_TIMEOUT },
     );
-    const answer = typeof data?.answer === 'string' ? data.answer.trim() : '';
+    const answer = typeof data?.answer === 'string' ? uiText(data.answer) : '';
     if (!answer) throw new EmptyAnswerError();
     return answer;
   },

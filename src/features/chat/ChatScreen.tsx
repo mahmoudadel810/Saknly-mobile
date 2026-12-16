@@ -71,7 +71,9 @@ export function ChatScreen() {
               <View className="h-16 w-16 items-center justify-center rounded-3xl bg-primary-soft">
                 <Ionicons name="sparkles" size={30} color={colors.primary} />
               </View>
-              <Text className="text-xl text-text font-bold">{t('chat.emptyTitle')}</Text>
+              <Text className="w-full text-center text-xl text-text font-bold">
+                {t('chat.emptyTitle')}
+              </Text>
               <Text className="mb-2 text-center text-base leading-7 text-text-2">
                 {t('chat.emptyBody')}
               </Text>

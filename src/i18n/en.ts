@@ -222,12 +222,12 @@ export const en: Strings<typeof ar> = {
     signInToComment: 'Sign in to comment',
   },
   inquiry: {
-    title: 'Ask about this property',
+    title: 'Ask the Saknly team',
     open: 'Send an inquiry',
     name: 'Name',
     message: 'Your message',
     send: 'Send inquiry',
-    sent: 'Your inquiry was sent. The lister will contact you soon.',
+    sent: 'Your inquiry was sent to the Saknly team.',
   },
   contact: {
     title: 'Contact us',
@@ -438,7 +438,7 @@ export const en: Strings<typeof ar> = {
         {
           title: 'How does it work?',
           paragraphs: [
-            'Browse and search properties without an account. When you find one you like, contact the owner directly using the contact details on the property page.',
+            'Browse and search properties without an account. When you find one you like, contact the Saknly team from the property page.',
             'To list your property, create an account and tap "List your property" in Account. The Saknly team reviews every listing before it is published, and it shows in search results once approved.',
           ],
           bullets: [],
@@ -485,7 +485,7 @@ export const en: Strings<typeof ar> = {
         {
           question: 'How do I contact a property owner?',
           answer:
-            "The contact details the owner wrote are on the property page: a phone number and sometimes WhatsApp. You can also send an inquiry from the same page. Saknly doesn't take part in agreements or payments.",
+            "Call, use WhatsApp or send an inquiry from the property page. The Saknly team coordinates with the owner. Saknly doesn't take part in agreements or payments.",
         },
         {
           question: 'Do I need an account to browse?',
@@ -644,7 +644,7 @@ export const en: Strings<typeof ar> = {
     primerBody: {
       listing:
         'Turn on notifications and we’ll tell you as soon as your listing is reviewed and live, and when someone asks about it.',
-      inquiry: 'Turn on notifications and we’ll tell you when the lister replies to your inquiry.',
+      inquiry: 'Turn on notifications for updates about your inquiry.',
     },
     enable: 'Turn on notifications',
     notNow: 'Not now',

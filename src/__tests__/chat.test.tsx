@@ -51,6 +51,18 @@ describe('assistant tab', () => {
     expect(screen.getByLabelText('Your question').props.value).toBe('');
   });
 
+  it('preserves the question and removes icons only from the assistant reply', async () => {
+    const house = String.fromCodePoint(0x1f3e0);
+    const question = 'شقة ' + house;
+    mock.onPost('/chat').reply(200, { answer: house + ' متاحة الآن' });
+    await renderChat();
+    await typeQuestion(question);
+    await fireEvent.press(sendButton());
+    expect(await screen.findByText('متاحة الآن')).toBeTruthy();
+    expect(screen.getByText(question)).toBeTruthy();
+    expect(asked()).toEqual([question]);
+  });
+
   it("can't send an empty question", async () => {
     await renderChat();
     await screen.findByText('How can I help?');

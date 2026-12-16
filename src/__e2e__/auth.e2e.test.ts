@@ -60,7 +60,7 @@ describe('auth flow against a local Saknly-server', () => {
     await waitForMail(email, /\/confirm-email\/([\w.-]+)/);
   });
 
-  it('refuses login until the email is confirmed (403 → app offers resend)', async () => {
+  it('refuses login until the email is confirmed (403 prompts a resend option)', async () => {
     const error = await startSession(email, password).catch((e) => e);
     expect(status(error)).toBe(403);
     expect(await tokenStorage.get()).toBeNull();
